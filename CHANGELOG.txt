@@ -1,0 +1,50 @@
+V2.7.1 – 15.12.2026: PDF-Dateiname aus Kundenname und Datum (z. B. „Bäckerei Muster GmbH 2026-12-15“). Datum = erster Arbeitstag bzw. erste Fahrt im Bericht, sonst heute. Speichern in die Cloud über Drucken → Teilen → In Dateien sichern.
+
+V2.7 – 15.12.2026 (neues Design, Daten unverändert kompatibel)
+Design:
+- GHD-Logo und GHD-Farben (Petrol/Dunkelblau), App-Symbol für den Home-Bildschirm.
+- Navigation als feste Leiste unten: Bestand, Entnehmen, Berichte, Kunden, Mehr. Historie, Nachbestellung, Stammdaten und Datensicherung liegen unter „Mehr“ (mit Zurück-Knopf). Am Computer steht die Leiste oben.
+- Hinweise an der Leiste: Anzahl entnommener Teile; „!“ an „Mehr“, wenn eine Sicherung fällig ist.
+- Eigene Dialoge statt Browser-Fenster (Löschen rot, Abbrechen vorausgewählt).
+- Löschen/Verwerfen-Knöpfe abgesetzt und als Umriss, damit man sie nicht versehentlich trifft.
+Bestand: Liste zuerst; „+ Artikel anlegen“ und Excel aufklappbar; Bestand unter Minimum orange.
+Entnehmen: große − / + Knöpfe; in der Entnahmeliste einzeln zurücklegen oder nachnehmen.
+Montageberichte: aufklappbare Abschnitte (Kunde & Auftrag, Maschinen & Ersatzteile, Arbeitszeiten, Reisezeiten, Unterschrift) mit Kurzübersicht; „Drucken / PDF“ immer sichtbar; Bericht löschen abgesetzt unten.
+Neu: Reiter „Kunden“ – Kunden anlegen, bearbeiten, suchen, löschen; Kundennummer wird automatisch vergeben, wenn leer; Telefon/E-Mail antippbar; „Neuer Bericht“ direkt vom Kunden mit Name und Anschrift. Gleiche Daten wie Stammdaten → Kunden. Kunden mit zugeordneten Maschinen können nicht gelöscht werden.
+
+V2.6 – 15.12.2026
+Wiederhergestellt (war in V2.5 verloren gegangen):
+- Bestand: Buttons Artikelvorlage / Artikel exportieren / Artikel importieren.
+- Artikelvorlage GHD-Artikelimport-Vorlage.xlsx wieder enthalten und offline verfügbar.
+- Montageberichte wieder in voller Breite, „Ausgeführte Arbeiten“ wächst automatisch mit.
+Fehlerbehebungen:
+- Excel-Update ohne Spalte „Bestand“ (oder mit leerer Zelle) setzte den Bestand auf 0. Jetzt bleibt der alte Wert.
+- Artikel ohne Lagerort (z. B. aus Excel ohne diese Spalte) brachten die Suche zum Absturz und machten die JSON-Sicherung unimportierbar. Wird beim Start automatisch repariert.
+- Leere Beginn-/Endzeit ergab „NaN Stunden“ im Bericht.
+- Neuer Arbeitstag bekam nach Mitternacht/vor 1 Uhr das falsche Datum (UTC statt Ortszeit).
+- Stammdaten: Nummern-Dublettenprüfung jetzt unabhängig von Groß-/Kleinschreibung.
+- Excel-Import liest das tatsächlich erste Tabellenblatt, auch wenn Blätter umsortiert wurden.
+- Unterschrift: abgebrochene Touch-Eingabe wird sauber beendet.
+- Service Worker löscht alte Caches, neue Versionen kommen zuverlässiger an.
+Verbesserungen:
+- Bericht löschen.
+- Aktiver Bericht in der Liste markiert, Liste aktualisiert sich beim Tippen.
+- Kunde und Maschine im Bericht mit Vorschlägen aus den Stammdaten; Anschrift wird automatisch übernommen, wenn leer.
+- Datumsangaben im Druck im deutschen Format (TT.MM.JJJJ).
+- App bittet den Browser, die Daten dauerhaft zu speichern (weniger Datenverlust-Risiko auf iPhone/Safari).
+- Versionsanzeige im Kopf.
+
+V2.5 – 03.12.2026: Siebenstellige numerische Artikelnummern bei Eingabe, Import und Bestandsmigration.
+
+V2.4 – 03.12.2026: Führende Nullen aus einfachen Excel-Zahlenformaten beim Import erhalten.
+
+V2.3 – 03.12.2026: Maschinen und zugeordnete Ersatzteile als Tabellen im PDF-Druckbericht.
+
+V2.2 – 02.12.2026: Originales GHD-Logo aus der PDF-Vorlage im Druckbericht, offline eingebettet.
+
+V2.1 – 02.12.2026: Strukturierte Fahrten, Summen, PDF-Tabelle, alte Reisenotizen erhalten.
+
+GHD Monteurs-App V2.0 – Testversion
+Installation: ZIP entpacken, alle Dateien in bestehendes GitHub-Pages-Repository hochladen. Vorher JSON-Sicherung exportieren. Gleicher Browser und gleiche URL erhalten normalerweise den bisherigen lokalen Speicher. Nur Testdaten verwenden.
+Excel: Stammdaten / Excel öffnen, Typ auswählen, Vorlage herunterladen. Nummern als Text formatieren. Erstes Tabellenblatt, .xlsx, keine Makros. Vorhandene Nummern können aktualisiert oder übersprungen werden. Import komprimierter Excel-Dateien benötigt einen aktuellen Browser mit DecompressionStream deflate-raw. Export offline.
+Offen: Dropbox, Fotos, Barcode-Scan, KI, direkte Stammdaten-Zuordnung zu Berichten, strukturierte Fahrten, revisionssichere Unterschriften, originalgetreues Logo/PDF. PDF über Druckdialog. Keine produktive Freigabe. Kein iPhone-Test.
